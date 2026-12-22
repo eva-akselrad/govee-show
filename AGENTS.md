@@ -11,6 +11,7 @@ Use the project's own Python: `.venv\Scripts\python`.
 | Look at visuals, no bulbs | `screen.py intro` or `screen.py runaway`, then open `http://127.0.0.1:8119/?at=SECONDS` |
 | Run part of a show quietly | `play.py --show intro --mute --start 25 --end 35` |
 | Lights only | add `--no-screen` |
+| Assign bulbs to positions | `calibrate.py`. It needs the user at the keyboard to say where each lit bulb is. |
 | Put the bulbs back | `restore.py` |
 | Rebuild `songs/intro.wav` | `mix_intro.py`, with a Python that has scipy and librosa |
 

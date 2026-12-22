@@ -36,26 +36,11 @@ Music-synced light shows for Govee H6008 bulbs, written in Python. Three bulbs a
 
 2. **Close the Govee app on your phone.** A bulb only talks to one device at a time.
 
-3. Find your bulbs' addresses:
+3. Double-click `RUN_CALIBRATE.py`. It finds your bulbs and lights them one at a time. For each one, press **L**, **B** or **R** for left, behind or right, or **S** to skip a bulb that isn't part of the show. At the end it shows left in red, behind in green and right in blue, and saves when you press **Y**.
 
-   ```powershell
-   .venv\Scripts\python ble_scan.py
-   ```
+4. Optional: open `bulbs.json` and change `home`, the look your bulbs return to after a show. It's a color, its temperature in kelvin, and a brightness from 1 to 100. It starts as a warm white.
 
-4. Copy the example settings, then put your three addresses in `bulbs.json`:
-
-   ```powershell
-   copy bulbs.example.json bulbs.json
-   ```
-
-   `home` is the look your bulbs return to after a show: a color, its temperature in kelvin, and a brightness from 1 to 100. The example is a warm white. Change it to whatever you normally use.
-
-5. Not sure which bulb is which? This turns A red, B green and C blue. Set each one's `position` to `left`, `right` or `behind`, then put the lights back.
-
-   ```powershell
-   .venv\Scripts\python identify.py
-   .venv\Scripts\python restore.py
-   ```
+Run `RUN_CALIBRATE.py` again whenever you move a bulb, replace one, or the sides look swapped. Your `home` look is kept, and pressing **Esc** leaves everything as it was.
 
 `bulbs.json` is ignored by git, so your addresses stay on your computer.
 
@@ -145,6 +130,7 @@ To remix the intro's soundtrack, edit `mix_intro.py` and run it from a Python th
 | `screen.py` | Serves the visuals and opens the full-screen window |
 | `link.py` | Keeps one bulb connected |
 | `bulb.py` | Bluetooth commands and your bulb settings |
+| `calibrate.py` | Asks where each bulb is and saves it. `RUN_CALIBRATE.py` starts it. |
 | `restore.py` | Puts the bulbs back to their `home` look |
 | `mix_intro.py` | Builds `songs/intro.wav` |
 | `preview.py` | Draws the Runaway light changes as a picture |
@@ -153,6 +139,7 @@ To remix the intro's soundtrack, edit `mix_intro.py` and run it from a Python th
 ## If something goes wrong
 
 - **"Couldn't connect":** close the Govee app on every phone, check the bulbs have power, then try again.
+- **Left, right or behind are mixed up:** run `RUN_CALIBRATE.py`.
 - **Lights look late or early:** raise or lower `--lead`.
 - **Lights stuck on a show color:** run `restore.py`.
 - **No visuals:** install Chrome or Edge in its normal location.

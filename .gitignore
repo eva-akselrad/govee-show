@@ -4,6 +4,7 @@ __pycache__/
 
 # Your own bulbs' addresses
 bulbs.json
+bulbs.json.tmp
 
 # Bring your own music. Only the intro's free-to-use mix is shared.
 songs/*.wav

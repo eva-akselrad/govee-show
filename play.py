@@ -23,7 +23,7 @@ class Stopped(Exception): pass
 
 async def main(a):
     show = importlib.import_module(a.show + "_show")
-    if not bulb.CONFIGURED: raise SystemExit("No bulbs.json yet. Copy bulbs.example.json to bulbs.json and put your bulbs in it (python ble_scan.py finds them).")
+    if not bulb.CONFIGURED: raise SystemExit("Your bulbs are not set up yet. Run RUN_CALIBRATE.py first.")
     if not Path(show.SONG).exists(): raise SystemExit(f"Missing song: {show.SONG}. See the README.")
     screen = None if a.no_screen else Screen(show)
     async def wait(sec):               # sleep, unless Esc is pressed in the visuals
