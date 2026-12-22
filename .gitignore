@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.env
+
+# Your own bulbs' addresses
+bulbs.json
+
+# Bring your own music. Only the intro's free-to-use mix is shared.
+songs/*.wav
+songs/*.mp3
+!songs/intro.wav
+
+# Editor tooling
+.github/modernize/

@@ -1,0 +1,25 @@
+{
+  "bulbs": {
+    "A": {
+      "address": "60:74:F4:00:00:01",
+      "position": "behind"
+    },
+    "B": {
+      "address": "60:74:F4:00:00:02",
+      "position": "left"
+    },
+    "C": {
+      "address": "60:74:F4:00:00:03",
+      "position": "right"
+    }
+  },
+  "home": {
+    "color": [
+      255,
+      208,
+      151
+    ],
+    "kelvin": 3800,
+    "brightness": 100
+  }
+}
