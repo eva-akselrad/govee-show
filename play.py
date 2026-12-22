@@ -2,7 +2,7 @@
 
 --start SEC / --end SEC   play part of the song
 --lead SEC                send cues this early (raise if lights look late; default 0.15)
---show NAME               runaway (default) or intro
+--show NAME               runaway (default), intro or prayer
 --mute                    run the lights with silent audio
 --no-screen               lights and music only, no full-screen visuals (Esc in them stops the show)
 """
@@ -32,7 +32,7 @@ async def main(a):
             if screen and screen.stopped.is_set(): raise Stopped
             await asyncio.sleep(min(left, .1))
     audio, sr = sf.read(show.SONG, dtype="float32")
-    end = min(a.end or 1e9, len(audio) / sr)
+    end = min(a.end or getattr(show, "END", 1e9), len(audio) / sr)
     clip = audio[int(a.start * sr):int(end * sr)]
     if a.mute: clip = clip * 0
     links = {n: Link(n) for n in bulb.BULBS}
@@ -70,7 +70,8 @@ async def main(a):
         while not clock: await asyncio.sleep(.005)
         base = clock["zero"] - a.start
         if screen: screen.play(base)
-        names = [(show.T0 + b * show.PERIOD, s) for b, s in show.SECTIONS]
+        when = getattr(show, "when", lambda b: show.T0 + b * show.PERIOD)
+        names = [(when(b), s) for b, s in show.SECTIONS]
         late = []
         for t, n, c in cues:
             if not a.start <= t < end: continue
@@ -99,7 +100,7 @@ async def main(a):
         await asyncio.sleep(2); await restore.main()
 
 p = argparse.ArgumentParser()
-p.add_argument("--show", default="runaway", choices=["runaway", "intro"])
+p.add_argument("--show", default="runaway", choices=sorted(p.stem[:-5] for p in Path(__file__).parent.glob("*_show.py")))
 p.add_argument("--start", type=float, default=0); p.add_argument("--end", type=float)
 p.add_argument("--lead", type=float, default=.15); p.add_argument("--mute", action="store_true"); p.add_argument("--no-screen", action="store_true")
 if __name__ == "__main__":

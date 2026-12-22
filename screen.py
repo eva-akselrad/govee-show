@@ -1,5 +1,5 @@
 """Serves the full-screen visuals to a browser window on this PC, on the show's own clock.
-Run directly (python screen.py [runaway|intro]) to look at scenes without the bulbs: http://127.0.0.1:8119/?at=70"""
+Run directly (python screen.py [runaway|intro|prayer]) to look at scenes without the bulbs: http://127.0.0.1:8119/?at=70"""
 import json, os, subprocess, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -31,7 +31,7 @@ class Screen:
         side = {bulb.LEFT: "l", bulb.RIGHT: "r", bulb.BACK: "b"}
         cues = {"l": [], "r": [], "b": []}
         for t, n, c in show.timeline(): cues[side[n]].append([round(t, 4), c])
-        data = json.dumps({"t0": show.T0, "period": show.PERIOD, "sections": [b for b, _ in show.SECTIONS],
+        data = json.dumps({"t0": show.T0, "period": show.PERIOD, "beats": getattr(show, "BEATS", None), "sections": [b for b, _ in show.SECTIONS],
                            "cues": cues, "spec_fps": FPS, "spec": spectrum(show)}).encode()
         me = self
         class Handler(BaseHTTPRequestHandler):

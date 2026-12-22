@@ -14,7 +14,8 @@ Music-synced light shows for Govee H6008 bulbs, written in Python. Three bulbs a
 | Show | Start it | Length | What it is |
 |---|---|---|---|
 | **Intro** | `RUN_INTRO.py` | 1:07 | A concert opener. Breakers slam on, NASA counts down, a rocket lifts off, and it drops into a laser show over the moon. The soundtrack is included. |
-| **Runaway** | `RUN_SHOW.py` | 4:11 | A Vice City sunset show for "Run Away With Me" by Carly Rae Jepsen. The song isn't included, so [add your own copy](#adding-the-runaway-song). |
+| **Runaway** | `RUN_SHOW.py` | 4:11 | A Vice City sunset show for "Run Away With Me" by Carly Rae Jepsen. The song isn't included, so [add your own copy](#adding-the-songs). |
+| **Prayer** | `RUN_PRAYER.py` | 4:04 | An arena rock show for "Livin' On A Prayer" by Bon Jovi. It opens as a black-and-white film and bursts into color at the first chorus. The song isn't included, so [add your own copy](#adding-the-songs). |
 
 ## What you need
 
@@ -46,7 +47,7 @@ Run `RUN_CALIBRATE.py` again whenever you move a bulb, replace one, or the sides
 
 ## Running a show
 
-Double-click `RUN_INTRO.py` or `RUN_SHOW.py`. Press **Esc** in the visuals to stop, or Ctrl+C in the console. Your bulbs go back to their `home` look either way.
+Double-click `RUN_INTRO.py`, `RUN_SHOW.py` or `RUN_PRAYER.py`. Press **Esc** in the visuals to stop, or Ctrl+C in the console. Your bulbs go back to their `home` look either way.
 
 You can also run them from a terminal with options:
 
@@ -67,9 +68,11 @@ To see the visuals without any bulbs, run this and open `http://127.0.0.1:8119/?
 .venv\Scripts\python screen.py intro
 ```
 
-### Adding the Runaway song
+### Adding the songs
 
-Save your own copy as `songs/runaway.wav`. The timing was made for a version that is 251.2 seconds long, with its first beat at 0.384 seconds. If yours starts at a different point, change `T0` in `runaway_show.py`.
+**Runaway:** save your own copy as `songs/runaway.wav`. The timing was made for a version that is 251.2 seconds long, with its first beat at 0.384 seconds. If yours starts at a different point, change `T0` in `runaway_show.py`.
+
+**Prayer:** save your own copy as `songs/prayer.wav`. The drums should come in at 12.65 seconds. The band's tempo drifts, so the time of every beat is stored in `songs/prayer.json`. If your copy starts earlier or later, shift all of those times by the difference.
 
 ## How it works
 
@@ -78,7 +81,7 @@ Save your own copy as `songs/runaway.wav`. The timing was made for a version tha
      |
   play.py  (starts the song, sends each change on time)
      |-- link.py    Bluetooth, one connection per bulb
-     '-- screen.py  local web page: intro.html or screen.html
+     '-- screen.py  local web page: the show's own visuals
 ```
 
 - **The sound card is the clock.** `play.py` works out when the first sample reaches the speakers, and times everything from there.
@@ -112,9 +115,10 @@ Every command is 20 bytes. The last byte is the XOR of the first 19, and unused 
 
 1. Put a WAV file in `songs/`, and find its tempo and the time of its first beat.
 2. Copy `intro_show.py` to `yourname_show.py`. Set `SONG`, `T0` (first beat, in seconds), `PERIOD` (60 divided by the tempo), `SECTIONS` and your light changes.
-3. Set `PAGE` to the visuals you want. `intro.html` and `screen.html` are each drawn for one song, so copy one and edit it.
-4. Add `yourname` to the `--show` choices near the bottom of `play.py`.
-5. Run `.venv\Scripts\python play.py --show yourname`.
+3. Set `PAGE` to the visuals you want. `intro.html`, `prayer.html` and `screen.html` are each drawn for one song, so copy one and edit it.
+4. Run `.venv\Scripts\python play.py --show yourname`.
+
+If the song wasn't played to a click, one tempo won't stay in time. `prayer_show.py` shows how to use a list of beat times instead.
 
 Leave at least 0.15 seconds between changes on the same bulb. The shows here stay at 0.25 or slower, which looks better with the fade.
 
@@ -125,8 +129,8 @@ To remix the intro's soundtrack, edit `mix_intro.py` and run it from a Python th
 | File | What it's for |
 |---|---|
 | `play.py` | Runs a show |
-| `intro_show.py`, `runaway_show.py` | The light changes for each show |
-| `intro.html`, `screen.html` | The visuals for each show |
+| `intro_show.py`, `runaway_show.py`, `prayer_show.py` | The light changes for each show |
+| `intro.html`, `screen.html`, `prayer.html` | The visuals for each show |
 | `screen.py` | Serves the visuals and opens the full-screen window |
 | `link.py` | Keeps one bulb connected |
 | `bulb.py` | Bluetooth commands and your bulb settings |
@@ -148,4 +152,4 @@ To remix the intro's soundtrack, edit `mix_intro.py` and run it from a Python th
 
 The intro uses "Rocket" by Kevin MacLeod (CC BY 4.0), NASA launch audio, and CC0 effects from OpenGameArt. Details are in [CREDITS.md](CREDITS.md). If you share a video of the intro, credit Kevin MacLeod.
 
-This is a fan project. It isn't connected to Govee, NASA, Rockstar Games or Carly Rae Jepsen.
+This is a fan project. It isn't connected to Govee, NASA, Rockstar Games, Carly Rae Jepsen or Bon Jovi.

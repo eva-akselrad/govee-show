@@ -8,7 +8,7 @@ Use the project's own Python: `.venv\Scripts\python`.
 
 | Task | Command |
 |---|---|
-| Look at visuals, no bulbs | `screen.py intro` or `screen.py runaway`, then open `http://127.0.0.1:8119/?at=SECONDS` |
+| Look at visuals, no bulbs | `screen.py intro`, `runaway` or `prayer`, then open `http://127.0.0.1:8119/?at=SECONDS` |
 | Run part of a show quietly | `play.py --show intro --mute --start 25 --end 35` |
 | Lights only | add `--no-screen` |
 | Assign bulbs to positions | `calibrate.py`. It needs the user at the keyboard to say where each lit bulb is. |
@@ -34,7 +34,9 @@ There is no automated test suite. `play.py` prints how many changes each bulb co
 
 ## Show modules
 
-`NAME_show.py` provides `SONG`, `T0` (time of beat 0), `PERIOD` (seconds per beat), `SECTIONS` as `[(beat, name)]`, `timeline()` returning sorted `[(seconds, bulb, (r, g, b))]`, and optionally `PAGE` (defaults to `screen.html`). New shows also need adding to the `--show` choices in `play.py`.
+`NAME_show.py` provides `SONG`, `T0` (time of beat 0), `PERIOD` (seconds per beat), `SECTIONS` as `[(beat, name)]`, `timeline()` returning sorted `[(seconds, bulb, (r, g, b))]`, and optionally `PAGE` (defaults to `screen.html`). `play.py` finds new shows by that filename.
+
+For a song whose tempo drifts, also provide `BEATS` (seconds for each beat) and `when(beat)`, as `prayer_show.py` does. `END` optionally stops the show before the file does.
 
 The bulbs fade between colors, so design with color, darkness and movement around the room, not strobing. Keep full-room flashing to about 2 a second.
 
@@ -44,4 +46,4 @@ If you change timing in `intro_show.py`, rebuild `songs/intro.wav`. `mix_intro.p
 
 - `bulbs.json`: the user's real bulb addresses. Use `bulbs.example.json` for examples.
 - Home network addresses, API keys or `.env` files.
-- Commercial music. `songs/runaway.wav` stays local. Any new audio needs a license that allows sharing, and a line in `CREDITS.md`.
+- Commercial music. `songs/runaway.wav` and `songs/prayer.wav` stay local. Any new audio needs a license that allows sharing, and a line in `CREDITS.md`.
